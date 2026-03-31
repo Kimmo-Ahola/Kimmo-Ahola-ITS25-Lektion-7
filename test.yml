@@ -1,0 +1,23 @@
+---
+# The three dashes mark the start of a YAML file
+
+# A playbook is a list of plays, each play starts with a dash
+- name: Example playbook structure  # Human-readable name for this play
+  hosts: pi                         # Which group from inventory.ini to target
+  become: true                      # Use sudo for all tasks in this play
+
+  # Variables you can reuse throughout the play
+  vars:
+    my_variable: "Kimmo"
+
+  # Tasks are executed top to bottom, one at a time
+  tasks:
+
+    # Each task starts with a dash and a name
+    - name: Ping the host
+      ping:                         # Module name — ping takes no arguments
+
+    - name: Create hello.txt
+      copy:
+        content: "Hello, {{my_variable}}!"
+        dest: /home/hello.txt

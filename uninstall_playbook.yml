@@ -1,0 +1,21 @@
+---
+- name: Uninstall VS Code and Git
+  hosts: pi
+  become: true
+  tasks:
+    - name: Remove VS Code and Git
+      apt:
+        name:
+          - code
+          - git
+        state: absent
+
+    - name: Remove VS Code repository
+      apt_repository:
+        repo: "deb [arch=arm64] https://packages.microsoft.com/repos/code stable main"
+        state: absent
+
+    - name: Remove Microsoft GPG key
+      file:
+        path: /etc/apt/keyrings/microsoft.asc
+        state: absent
